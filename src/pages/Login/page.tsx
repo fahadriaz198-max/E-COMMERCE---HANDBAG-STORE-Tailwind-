@@ -1,0 +1,49 @@
+import { Link } from "react-router-dom";
+import Navbar from "../../components/Navbar/page";
+
+function Login() {
+  return (
+    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-white text-[#222]">
+      <Navbar />
+      <main className="flex-1 px-[5%] py-10">
+        <div className="max-w-[500px] mx-auto bg-[#f9f9f9] p-10 rounded-lg border border-[#f0f0f0]">
+          <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] text-center mb-8">
+            Login
+          </h2>
+          <form>
+            <div className="mb-5 flex flex-col">
+              <label className="mb-2 font-semibold text-[#222]">Email</label>
+              <input
+                type="email"
+                required
+                className="w-full px-3 py-3 border border-[#e0e0e0] rounded bg-white text-[#222] font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
+              />
+            </div>
+            <div className="mb-5 flex flex-col">
+              <label className="mb-2 font-semibold text-[#222]">Password</label>
+              <input
+                type="password"
+                required
+                className="w-full px-3 py-3 border border-[#e0e0e0] rounded bg-white text-[#222] font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full bg-[#2c2c2c] hover:bg-[#d4af37] text-white font-semibold px-8 py-4 rounded text-lg transition-colors duration-300 cursor-pointer flex items-center justify-center mt-2"
+            >
+              Login
+            </button>
+          </form>
+          <p className="text-center mt-5 text-[#555]">
+            Don't have an account?{" "}
+            <Link to="/signup" className="text-[#d4af37] hover:underline font-semibold">
+              Sign Up
+            </Link>
+          </p>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export default Login;
