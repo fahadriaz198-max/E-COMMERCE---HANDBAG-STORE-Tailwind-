@@ -3,14 +3,14 @@ import Footer from "../../components/Footer/page";
 
 function Contact() {
   return (
-    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-white text-[#222]">
+    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-white dark:bg-gray-900 text-[#222] dark:text-white transition-colors duration-300">
       <Navbar />
       <main className="flex-1 px-[5%] py-10">
-        <div className="max-w-[500px] mx-auto bg-[#f9f9f9] p-10 rounded-lg border border-[#f0f0f0]">
-          <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] text-center mt-0 mb-4">
+        <div className="max-w-[500px] mx-auto bg-[#f9f9f9] dark:bg-[#1a1a1a] p-10 rounded-lg border border-[#f0f0f0] dark:border-[#333] transition-colors duration-300">
+          <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] dark:text-white text-center mt-0 mb-4">
             Get In Touch
           </h2>
-          <p className="text-[#555] text-center mb-8 leading-relaxed">
+          <p className="text-[#555] dark:text-gray-300 text-center mb-8 leading-relaxed">
             We'd love to hear from you. Send us a message and we'll respond as soon as possible.
           </p>
 
@@ -25,7 +25,7 @@ function Contact() {
                 name="name"
                 required
                 placeholder="Jane Doe"
-                className="w-full px-3 py-3 border border-[#e0e0e0] rounded bg-white text-[#222] font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
+                className="w-full px-3 py-3 border border-[#e0e0e0] dark:border-gray-700 rounded bg-white dark:bg-gray-800 text-[#222] dark:text-white font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
               />
             </div>
             <div className="mb-5 flex flex-col">
@@ -38,7 +38,7 @@ function Contact() {
                 name="email"
                 required
                 placeholder="you@example.com"
-                className="w-full px-3 py-3 border border-[#e0e0e0] rounded bg-white text-[#222] font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
+                className="w-full px-3 py-3 border border-[#e0e0e0] dark:border-gray-700 rounded bg-white dark:bg-gray-800 text-[#222] dark:text-white font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
               />
             </div>
             <div className="mb-5 flex flex-col">
@@ -48,7 +48,7 @@ function Contact() {
               <select
                 id="subject"
                 name="subject"
-                className="w-full px-3 py-3 border border-[#e0e0e0] rounded bg-white text-[#222] font-[Outfit,sans-serif] hover:border-[#ccc] focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
+                className="w-full px-3 py-3 border border-[#e0e0e0] dark:border-gray-700 rounded bg-white dark:bg-gray-800 text-[#222] dark:text-white font-[Outfit,sans-serif] hover:border-[#ccc] focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
               >
                 <option value="general">General Inquiry</option>
                 <option value="support">Customer Support</option>
@@ -66,7 +66,7 @@ function Contact() {
                 rows={5}
                 required
                 placeholder="How can we help you?"
-                className="w-full px-3 py-3 border border-[#e0e0e0] rounded bg-white text-[#222] font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300 resize-y"
+                className="w-full px-3 py-3 border border-[#e0e0e0] dark:border-gray-700 rounded bg-white dark:bg-gray-800 text-[#222] dark:text-white font-[Outfit,sans-serif] box-border focus:outline-none focus:border-[#d4af37] transition-colors duration-300 resize-y"
               />
             </div>
             <button

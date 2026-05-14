@@ -47,12 +47,12 @@ export default function Cart() {
   const total = subtotal + shippingEstimate + tax;
 
   return (
-    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-[#fdfbf7] text-[#2c2c2c]">
+    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-[#fdfbf7] dark:bg-gray-900 text-[#2c2c2c] dark:text-white transition-colors duration-300">
       <Navbar />
 
       {/* Cart Hero */}
       <section className="py-16 px-[5%] text-center bg-gradient-to-br from-[rgba(212,175,55,0.1)] to-transparent border-b border-[rgba(212,175,55,0.2)] mb-10">
-        <h1 className="font-['Playfair_Display',serif] text-5xl text-[#2c2c2c] m-0">
+        <h1 className="font-['Playfair_Display',serif] text-5xl text-[#2c2c2c] dark:text-white m-0">
           Your Shopping Bag
         </h1>
         <p className="text-[#777] text-lg mt-2.5">
@@ -63,7 +63,7 @@ export default function Cart() {
       <main className="flex flex-col lg:flex-row gap-10 px-[5%] max-w-[1400px] mx-auto mb-16 w-full box-border items-start">
         {cartItems.length === 0 ? (
           /* Empty Cart */
-          <div className="w-full text-center py-20 px-5 bg-white/70 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] rounded-2xl shadow-lg">
+          <div className="w-full text-center py-20 px-5 bg-white/70 dark:bg-[#1a1a1a]/70 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] rounded-2xl shadow-lg transition-colors duration-300">
             <svg className="w-24 h-24 fill-[#ddd] mx-auto mb-5" viewBox="0 0 24 24">
               <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
             </svg>
@@ -81,7 +81,7 @@ export default function Cart() {
         ) : (
           <>
             {/* Cart Items */}
-            <section className="flex-[2] w-full bg-white/70 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] rounded-2xl shadow-lg overflow-hidden">
+            <section className="flex-[2] w-full bg-white/70 dark:bg-[#1a1a1a]/70 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] rounded-2xl shadow-lg overflow-hidden transition-colors duration-300">
               <table className="w-full border-collapse">
                 <thead>
                   <tr>
@@ -129,21 +129,21 @@ export default function Cart() {
                         <strong>${item.price.toFixed(2)}</strong>
                       </td>
                       <td className="px-5 py-5 border-b border-[#eaeaea] align-middle">
-                        <div className="flex items-center bg-white border border-[#ddd] rounded-full w-max overflow-hidden">
+                        <div className="flex items-center bg-white dark:bg-gray-800 border border-[#ddd] dark:border-gray-700 rounded-full w-max overflow-hidden transition-colors duration-300">
                           <button
-                            className="bg-transparent border-none px-4 py-2 text-xl cursor-pointer text-[#2c2c2c] hover:bg-[rgba(212,175,55,0.1)] hover:text-[#d4af37] transition-colors duration-300"
+                            className="bg-transparent border-none px-4 py-2 text-xl cursor-pointer text-[#2c2c2c] dark:text-white hover:bg-[rgba(212,175,55,0.1)] hover:text-[#d4af37] transition-colors duration-300"
                             onClick={() => handleQtyChange(item.id, -1)}
                           >
                             -
                           </button>
                           <input
                             type="number"
-                            className="w-10 text-center border-none text-base font-semibold bg-transparent focus:outline-none"
+                            className="w-10 text-center border-none text-base font-semibold bg-transparent text-[#2c2c2c] dark:text-white focus:outline-none"
                             value={item.qty}
                             readOnly
                           />
                           <button
-                            className="bg-transparent border-none px-4 py-2 text-xl cursor-pointer text-[#2c2c2c] hover:bg-[rgba(212,175,55,0.1)] hover:text-[#d4af37] transition-colors duration-300"
+                            className="bg-transparent border-none px-4 py-2 text-xl cursor-pointer text-[#2c2c2c] dark:text-white hover:bg-[rgba(212,175,55,0.1)] hover:text-[#d4af37] transition-colors duration-300"
                             onClick={() => handleQtyChange(item.id, 1)}
                           >
                             +
@@ -171,7 +171,7 @@ export default function Cart() {
             </section>
 
             {/* Order Summary */}
-            <aside className="flex-1 p-8 sticky top-24 w-full box-border bg-white/70 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] rounded-2xl shadow-lg">
+            <aside className="flex-1 p-8 sticky top-24 w-full box-border bg-white/70 dark:bg-[#1a1a1a]/70 backdrop-blur-xl border border-[rgba(212,175,55,0.2)] rounded-2xl shadow-lg transition-colors duration-300">
               <h3 className="mt-0 text-2xl font-['Playfair_Display',serif] border-b border-[#eaeaea] pb-4 mb-5">
                 Order Summary
               </h3>
@@ -196,7 +196,7 @@ export default function Cart() {
                   <input
                     type="text"
                     placeholder="Enter code"
-                    className="flex-1 px-4 py-3 border border-[#ddd] rounded-lg bg-transparent text-[#2c2c2c] font-[Outfit,sans-serif] focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
+                    className="flex-1 px-4 py-3 border border-[#ddd] dark:border-[#555] rounded-lg bg-transparent text-[#2c2c2c] dark:text-white font-[Outfit,sans-serif] focus:outline-none focus:border-[#d4af37] transition-colors duration-300"
                   />
                   <button className="bg-[#2c2c2c] hover:bg-[#d4af37] text-white border-none rounded-lg px-5 font-semibold cursor-pointer transition-colors duration-300">
                     Apply
@@ -232,7 +232,7 @@ export default function Cart() {
 
       {/* Recommended Section */}
       <section className="px-[5%] mb-16">
-        <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] text-center mb-10">
+        <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] dark:text-white text-center mb-10">
           You May Also Like
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -243,14 +243,14 @@ export default function Cart() {
           ].map((rec) => (
             <div
               key={rec.name}
-              className="bg-white rounded-xl p-5 text-center border border-[#eaeaea] transition-all duration-300 cursor-pointer hover:-translate-y-1.5 hover:shadow-xl hover:border-[#d4af37]"
+              className="bg-white dark:bg-[#1a1a1a] rounded-xl p-5 text-center border border-[#eaeaea] dark:border-[#333] transition-all duration-300 cursor-pointer hover:-translate-y-1.5 hover:shadow-xl hover:border-[#d4af37] dark:hover:border-[#d4af37]"
             >
               <img
                 src={rec.img}
                 alt={rec.name}
                 className="w-full h-48 object-cover rounded-lg mb-4"
               />
-              <h4 className="m-0 mb-2.5 text-lg font-['Playfair_Display',serif]">{rec.name}</h4>
+              <h4 className="m-0 mb-2.5 text-lg font-['Playfair_Display',serif] text-[#2c2c2c] dark:text-white">{rec.name}</h4>
               <div className="text-[#d4af37] font-semibold text-lg mb-4">{rec.price}</div>
               <button className="bg-transparent border-2 border-[#d4af37] text-[#d4af37] px-5 py-2.5 rounded-full font-semibold cursor-pointer transition-all duration-300 hover:bg-[#d4af37] hover:text-white">
                 Add to Bag

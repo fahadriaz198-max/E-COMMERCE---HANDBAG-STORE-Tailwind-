@@ -9,20 +9,23 @@ import Cart from "./pages/Cart/page";
 import Dashboard from "./pages/Dashboard/page";
 import Contact from "./pages/Contact/page";
 import About from "./pages/About/page";
+import Register from "./pages/Register/page";
+import Reviews from "./pages/Reviews/page";
+import Profile from "./pages/Profile/page";
 import './index.css';
 
 function Home() {
   return (
-    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-white text-[#222]">
+    <div className="flex flex-col min-h-screen font-[Outfit,sans-serif] bg-white dark:bg-gray-900 text-[#222] dark:text-white transition-colors duration-300">
       <Navbar />
       <main className="flex-1 px-[5%] py-10">
         {/* Hero Section */}
-        <section className="flex flex-col md:flex-row items-center justify-between bg-[#f9f9f9] rounded-lg p-10 mb-10 gap-8">
+        <section className="flex flex-col md:flex-row items-center justify-between bg-[#f9f9f9] dark:bg-[#1a1a1a] rounded-lg p-10 mb-10 gap-8 transition-colors duration-300 border border-transparent dark:border-[#333]">
           <div className="flex-1 md:pr-10">
-            <h1 className="font-['Playfair_Display',serif] text-4xl md:text-5xl font-semibold text-[#2c2c2c] mb-5 leading-tight">
+            <h1 className="font-['Playfair_Display',serif] text-4xl md:text-5xl font-semibold text-[#2c2c2c] dark:text-white mb-5 leading-tight">
               Elegance in Every Stitch
             </h1>
-            <p className="text-[#555] leading-relaxed mb-8 text-lg">
+            <p className="text-[#555] dark:text-gray-300 leading-relaxed mb-8 text-lg">
               Discover our exclusive collection of luxury handbags crafted for
               the modern, sophisticated individual. Find your perfect aura.
             </p>
@@ -43,7 +46,7 @@ function Home() {
         </section>
 
         {/* Featured Products */}
-        <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] mb-6">
+        <h2 className="font-['Playfair_Display',serif] text-3xl text-[#2c2c2c] dark:text-white mb-6">
           Featured Pieces
         </h2>
         <section className="flex flex-wrap justify-center gap-8 my-9">
@@ -54,18 +57,18 @@ function Home() {
           ].map((product) => (
             <div
               key={product.name}
-              className="flex flex-col bg-[#f9f9f9] rounded-lg p-5 w-72 border border-[#f0f0f0] items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="flex flex-col bg-[#f9f9f9] dark:bg-[#1a1a1a] rounded-lg p-5 w-72 border border-[#f0f0f0] dark:border-[#333] items-center text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <img
                 src={product.img}
                 alt={product.alt}
                 className="w-full h-60 object-cover rounded mb-4"
               />
-              <h3 className="font-['Playfair_Display',serif] text-lg text-[#2c2c2c] my-2">
+              <h3 className="font-['Playfair_Display',serif] text-lg text-[#2c2c2c] dark:text-white my-2">
                 {product.name}
               </h3>
               <p className="text-[#d4af37] font-semibold text-lg mb-4">{product.price}</p>
-              <button className="bg-[#2c2c2c] hover:bg-[#d4af37] text-white font-semibold px-5 py-2 rounded transition-colors duration-300 cursor-pointer flex items-center justify-center w-full">
+              <button className="bg-[#2c2c2c] hover:bg-[#d4af37] dark:bg-[#d4af37] dark:hover:bg-[#c79624] text-white font-semibold px-5 py-2 rounded transition-colors duration-300 cursor-pointer flex items-center justify-center w-full">
                 Add to Cart
               </button>
             </div>
@@ -89,6 +92,9 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/reviews" element={<Reviews />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
     </BrowserRouter>
   );
